@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Quincena</title>
+  <defs>
+    <clipPath id="page">
+      <rect x="13" y="15" width="38" height="38" rx="6"/>
+    </clipPath>
+  </defs>
+  <!-- App background -->
+  <rect width="64" height="64" rx="14" fill="#0F6E6A"/>
+  <!-- Calendar page, split diagonally -->
+  <g clip-path="url(#page)">
+    <rect x="13" y="15" width="38" height="38" fill="#F7F5F0"/>
+    <path d="M51 15 51 53 13 53Z" fill="#0A4F4C"/>
+  </g>
+  <!-- Calendar rings -->
+  <rect x="21" y="11" width="4" height="9" rx="2" fill="#E8A33D"/>
+  <rect x="39" y="11" width="4" height="9" rx="2" fill="#E8A33D"/>
+  <!-- Currency symbols -->
+  <text x="25" y="36" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#E8A33D">$</text>
+  <text x="40" y="49" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#FFFFFF">₡</text>
+</svg>
