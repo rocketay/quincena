@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quincena | Daily Budget in Colones Until Payday</title>
+  <meta name="description" content="Quincena turns your dollars and colones into one honest number: how much you can spend per day until your next payday in Costa Rica.">
+  <meta name="author" content="Tay Murillo">
+  <meta name="theme-color" content="#0F6E6A">
+  <link rel="icon" href="images/icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Space+Grotesk:wght@500;700&amp;display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#dashboard">
+      <img src="images/icon.svg" alt="" width="40" height="40">
+      <span>Quincena</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Main">
+      <ul>
+        <li>
+          <a class="nav-link" href="#dashboard" data-route="dashboard">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11 12 4l9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+            <span>Home</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href="#transactions" data-route="transactions">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+            <span>Money</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href="#converter" data-route="converter">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg>
+            <span>Convert</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href="#calendar" data-route="calendar">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 10h16M8 2v4M16 2v4"/></svg>
+            <span>Calendar</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" href="#settings" data-route="settings">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M8 10v4M16 16v4"/></svg>
+            <span>Settings</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main" class="site-main" tabindex="-1">
+    <p class="loading">Loading your numbers…</p>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      <a href="https://www.exchangerate-api.com" rel="noopener">Rates by Exchange Rate API</a>
+      · Holidays by <a href="https://date.nager.at" rel="noopener">Nager.Date</a>
+    </p>
+    <p>&copy; <span id="current-year">2026</span> Tay Murillo · WDD 330 Final Project</p>
+  </footer>
+</body>
+</html>
