@@ -1,0 +1,1178 @@
+/* ==========================================================================
+   Quincena styles
+   Mobile first. Desktop layout starts at 900px.
+   ========================================================================== */
+
+/* ---------- Design tokens ---------- */
+:root {
+  --teal: #0F6E6A;
+  --teal-dark: #0A4F4C;
+  --teal-soft: #E3F0EF;
+  --gold: #E8A33D;
+  --gold-soft: #FBF0DC;
+  --background: #F7F5F0;
+  --surface: #FFFFFF;
+  --text: #1F2A30;
+  --text-muted: #5B6770;
+  --border: #E2DED5;
+
+  /* Brand green and coral are used for dots and borders.
+     Darker versions are used for text so they pass WCAG AA contrast. */
+  --green: #2E9E5B;
+  --green-text: #1E7A45;
+  --coral: #D9534F;
+  --coral-text: #B83A36;
+
+  --font-heading: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+
+  --radius-button: 12px;
+  --radius-card: 16px;
+  --shadow: 0 2px 6px rgb(31 42 48 / 6%), 0 8px 24px rgb(31 42 48 / 6%);
+  --shadow-hover: 0 4px 10px rgb(31 42 48 / 8%), 0 12px 32px rgb(31 42 48 / 10%);
+  --tab-bar-height: 4.25rem;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: 1.75rem;
+}
+
+h2 {
+  font-size: 1.15rem;
+}
+
+h3 {
+  font-size: 1rem;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: var(--teal);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+h1:focus,
+h2:focus {
+  outline: none;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-button);
+  background: var(--teal);
+  color: #FFFFFF;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ---------- Header and navigation ---------- */
+.site-header {
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.25rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-nav {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 50;
+  height: var(--tab-bar-height);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.site-nav ul {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  height: 100%;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.nav-link svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--teal);
+}
+
+.nav-link[aria-current="page"] {
+  color: var(--teal);
+  font-weight: 600;
+}
+
+.nav-link[aria-current="page"] svg {
+  transform: translateY(-2px);
+}
+
+/* ---------- Main and footer ---------- */
+.site-main {
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 1.25rem 2rem;
+}
+
+.site-main:focus {
+  outline: none;
+}
+
+.loading {
+  padding: 2rem 0;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  padding: 1.5rem 1.25rem calc(var(--tab-bar-height) + 1.5rem);
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.site-footer p + p {
+  margin-top: 0.25rem;
+}
+
+/* ---------- Views ---------- */
+.view {
+  display: grid;
+  gap: 1.25rem;
+  animation: view-enter 0.35s ease both;
+}
+
+.view-header {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.view-subtitle {
+  color: var(--text-muted);
+}
+
+/* ---------- Cards ---------- */
+.card {
+  display: grid;
+  align-content: start;
+  gap: 0.6rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  animation: card-enter 0.45s ease both;
+  animation-delay: calc(var(--i, 0) * 80ms);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.card-label {
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.card-value {
+  font-family: var(--font-heading);
+  font-size: 2.25rem;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.card-value-small {
+  font-size: 1.4rem;
+}
+
+.card-value.is-negative {
+  color: var(--coral-text);
+}
+
+.card-meta,
+.hint {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.card-total {
+  background: var(--teal);
+  color: #FFFFFF;
+}
+
+.card-total .card-label,
+.card-total .card-meta {
+  color: #FFFFFF;
+}
+
+.card-total .note-warning {
+  color: var(--text);
+}
+
+.note {
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-button);
+  background: var(--teal-soft);
+  font-size: 0.9rem;
+}
+
+.note-warning {
+  border-left: 4px solid var(--gold);
+  background: var(--gold-soft);
+}
+
+/* ---------- Dashboard ---------- */
+.dashboard-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-card);
+  background: var(--gold-soft);
+  animation: card-enter 0.45s ease both;
+}
+
+.banner-icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: gentle-pulse 2.4s ease-in-out 3;
+}
+
+.holiday-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.holiday-list li {
+  display: flex;
+  gap: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.holiday-list li:last-child {
+  border-bottom: 0;
+}
+
+.holiday-date {
+  min-width: 6.5rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Rate chart ---------- */
+.chart-container {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.rate-chart {
+  width: 100%;
+  height: auto;
+  animation: fade-in 0.6s ease 0.2s both;
+}
+
+.chart-guide {
+  stroke: var(--border);
+  stroke-width: 1;
+}
+
+.chart-line {
+  stroke: var(--teal);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.chart-line-gap {
+  stroke-dasharray: 4 6;
+  stroke-width: 2;
+  opacity: 0.6;
+}
+
+.chart-point {
+  fill: var(--surface);
+  stroke: var(--teal);
+  stroke-width: 2;
+}
+
+.chart-point-last {
+  fill: var(--gold);
+  stroke: var(--teal-dark);
+}
+
+.chart-labels {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.chart-labels strong {
+  color: var(--text);
+}
+
+.chart-empty {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+/* ---------- Forms ---------- */
+.form {
+  display: grid;
+  gap: 1rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 1rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+label,
+.label,
+legend {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.optional {
+  color: var(--text-muted);
+  font-weight: 400;
+}
+
+input,
+select {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-button);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--teal);
+  outline: none;
+  box-shadow: 0 0 0 4px rgb(15 110 106 / 18%);
+  transform: scale(1.02);
+}
+
+input:disabled {
+  background: var(--background);
+}
+
+.form-status {
+  min-height: 1.5rem;
+  color: var(--green-text);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.form-status[data-type="error"] {
+  color: var(--coral-text);
+}
+
+/* Income / expense switch made from radio buttons */
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: var(--radius-button);
+  background: var(--background);
+}
+
+.segmented legend {
+  margin-bottom: 0.35rem;
+  padding: 0;
+}
+
+.segmented input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.segmented label {
+  padding: 0.55rem;
+  border-radius: 10px;
+  color: var(--text-muted);
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.segmented input:checked + label {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.segmented input:focus-visible + label {
+  outline: 3px solid var(--gold);
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.6rem 1.25rem;
+  border: 2px solid var(--teal);
+  border-radius: var(--radius-button);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+}
+
+.button:active,
+.icon-button:active,
+.swap-button:active,
+.fab:active {
+  transform: scale(0.96);
+}
+
+.button-primary {
+  background: var(--teal);
+  color: #FFFFFF;
+}
+
+.button-primary:hover {
+  border-color: var(--teal-dark);
+  background: var(--teal-dark);
+}
+
+.button-secondary {
+  background: transparent;
+  color: var(--teal);
+}
+
+.button-secondary:hover {
+  background: var(--teal-soft);
+}
+
+.button-text {
+  min-height: 2.25rem;
+  padding: 0.35rem 0.6rem;
+  border-color: transparent;
+  background: transparent;
+  color: var(--teal);
+}
+
+.button-text:hover {
+  background: var(--teal-soft);
+}
+
+.icon-button {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+}
+
+.icon-button:hover {
+  background: var(--background);
+  color: var(--text);
+}
+
+.icon-button svg,
+.swap-button svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fab {
+  position: fixed;
+  right: 1.25rem;
+  bottom: calc(var(--tab-bar-height) + 1rem);
+  z-index: 40;
+  padding: 0.85rem 1.4rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--teal);
+  box-shadow: var(--shadow-hover);
+  color: #FFFFFF;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  animation: card-enter 0.45s ease 0.3s both;
+  transition: transform 0.1s ease;
+}
+
+/* ---------- Transactions ---------- */
+.transactions-layout {
+  display: grid;
+  gap: 1rem;
+}
+
+.panel-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.filters summary {
+  padding: 0.5rem 0;
+  color: var(--teal);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  align-items: end;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+}
+
+.list-summary {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.transaction-list,
+.settings-list,
+.event-list {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.transaction-item {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.5rem 0.75rem 1rem;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--coral);
+  border-radius: var(--radius-button);
+  animation: card-enter 0.35s ease both;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.transaction-item:hover {
+  box-shadow: var(--shadow);
+  transform: translateY(-1px);
+}
+
+.transaction-item.is-income {
+  border-left-color: var(--green);
+}
+
+.tx-category {
+  font-weight: 600;
+}
+
+.tx-note,
+.tx-date,
+.tx-converted {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+.tx-amount {
+  text-align: right;
+}
+
+.amount {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.is-income .amount {
+  color: var(--green-text);
+}
+
+.is-expense .amount {
+  color: var(--coral-text);
+}
+
+.empty {
+  padding: 1rem;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-button);
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ---------- Converter ---------- */
+.converter-layout {
+  display: grid;
+  gap: 1rem;
+}
+
+.converter-card {
+  gap: 1rem;
+}
+
+.field-large input,
+.converter-output {
+  min-height: 3.75rem;
+  font-family: var(--font-heading);
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.converter-output {
+  display: block;
+  padding: 0.55rem 0.75rem;
+  border-radius: var(--radius-button);
+  background: var(--teal-soft);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.swap-button {
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  width: 3rem;
+  height: 3rem;
+  border: 2px solid var(--teal);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--teal);
+  cursor: pointer;
+  transition: transform 0.35s ease, background-color 0.2s ease;
+}
+
+.swap-button:hover {
+  background: var(--teal-soft);
+}
+
+.swap-button.is-flipped {
+  transform: rotate(180deg);
+}
+
+/* ---------- Calendar ---------- */
+.calendar-layout {
+  display: grid;
+  gap: 1rem;
+}
+
+.calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  list-style: none;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.weekdays,
+.month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.weekdays li {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+.day-button {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.2rem;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.35rem 0.15rem;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+}
+
+.day-button:hover {
+  background: var(--background);
+}
+
+.day-button.is-today .day-number {
+  display: grid;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--teal);
+  color: #FFFFFF;
+}
+
+.day-button.is-selected {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+}
+
+.day-dots {
+  display: flex;
+  gap: 3px;
+  min-height: 6px;
+}
+
+.dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dot-payday {
+  background: var(--gold);
+}
+
+.dot-holiday {
+  background: var(--coral);
+}
+
+.dot-bill {
+  background: var(--teal);
+}
+
+/* Labels inside each day only show on desktop */
+.day-labels {
+  display: none;
+}
+
+.event-list {
+  margin-top: 0.75rem;
+}
+
+.event {
+  padding: 0.6rem 0.75rem;
+  border-left: 4px solid var(--border);
+  border-radius: 8px;
+  background: var(--background);
+}
+
+.event-payday {
+  border-left-color: var(--gold);
+}
+
+.event-holiday {
+  border-left-color: var(--coral);
+}
+
+.event-bill {
+  border-left-color: var(--teal);
+}
+
+/* ---------- Settings ---------- */
+.settings-layout {
+  display: grid;
+  gap: 1rem;
+}
+
+.settings-item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.settings-item.is-hidden span {
+  color: var(--text-muted);
+  text-decoration: line-through;
+}
+
+.badge {
+  display: inline-block;
+  margin-left: 0.25rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--gold-soft);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.inline-form {
+  margin-top: 0.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- Animations ---------- */
+@keyframes view-enter {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes gentle-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+/* ---------- Tablet ---------- */
+@media (min-width: 640px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .card-chart {
+    grid-column: 1 / -1;
+  }
+
+  .day-button {
+    min-height: 3.75rem;
+  }
+}
+
+/* ---------- Desktop ---------- */
+@media (min-width: 900px) {
+  body {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 1fr);
+    grid-template-rows: 1fr auto;
+  }
+
+  .site-header {
+    position: sticky;
+    top: 0;
+    flex-direction: column;
+    align-items: stretch;
+    grid-row: 1 / span 2;
+    gap: 2rem;
+    height: 100vh;
+    padding: 1.5rem 1rem;
+    border-right: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .site-nav {
+    position: static;
+    height: auto;
+    border-top: 0;
+  }
+
+  .site-nav ul {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+
+  .nav-link {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 0.75rem;
+    padding: 0.7rem 0.9rem;
+    border-radius: var(--radius-button);
+    font-size: 0.95rem;
+  }
+
+  .nav-link:hover {
+    background: var(--background);
+  }
+
+  .nav-link[aria-current="page"] {
+    background: var(--teal-soft);
+  }
+
+  .nav-link[aria-current="page"] svg {
+    transform: none;
+  }
+
+  .site-main {
+    padding: 2rem 2.5rem;
+  }
+
+  .site-footer {
+    padding: 1.5rem 2.5rem;
+  }
+
+  h1 {
+    font-size: 2.1rem;
+  }
+
+  .card:hover {
+    box-shadow: var(--shadow-hover);
+  }
+
+  .fab {
+    display: none;
+  }
+
+  .transactions-layout {
+    grid-template-columns: minmax(18rem, 2fr) 3fr;
+    align-items: start;
+  }
+
+  .transactions-layout .form {
+    position: sticky;
+    top: 2rem;
+  }
+
+  .converter-layout,
+  .calendar-layout {
+    grid-template-columns: 3fr 2fr;
+    align-items: start;
+  }
+
+  .settings-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .settings-holidays {
+    grid-column: 1 / -1;
+  }
+
+  .settings-form .form-row,
+  .settings-holidays .form-row {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .day-button {
+    justify-items: start;
+    min-height: 5.5rem;
+    padding: 0.4rem;
+  }
+
+  .day-dots {
+    display: none;
+  }
+
+  .day-labels {
+    display: grid;
+    gap: 2px;
+    width: 100%;
+  }
+
+  .day-label {
+    overflow: hidden;
+    padding: 1px 4px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    text-align: left;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .label-payday {
+    background: var(--gold-soft);
+  }
+
+  .label-holiday {
+    background: #FBE6E5;
+  }
+
+  .label-bill {
+    background: var(--teal-soft);
+  }
+}
+
+@media (min-width: 1200px) {
+  .dashboard-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .card-chart {
+    grid-column: span 2;
+  }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
