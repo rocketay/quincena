@@ -5,30 +5,17 @@
  */
 
 import * as dashboard from './views/dashboard.js';
-
-/** Temporary view for sections that are planned for later weeks. */
-function comingSoon(routeName, title, week) {
-  return {
-    render(container) {
-      container.innerHTML = `
-        <header class="view-header">
-          <h1 id="${routeName}-title" tabindex="-1">${title}</h1>
-          <p class="view-subtitle">This view is planned for week ${week}.</p>
-        </header>
-        <div class="card" style="--i: 0">
-          <p class="card-meta">Coming soon. Go back to the <a href="#dashboard">dashboard</a>.</p>
-        </div>
-      `;
-    },
-  };
-}
+import * as transactions from './views/transactions.js';
+import * as converter from './views/converter.js';
+import * as calendar from './views/calendar.js';
+import * as settings from './views/settings.js';
 
 const ROUTES = {
   dashboard: { view: dashboard, title: 'Dashboard' },
-  transactions: { view: comingSoon('transactions', 'Transactions', 6), title: 'Transactions' },
-  converter: { view: comingSoon('converter', 'Converter', 6), title: 'Converter' },
-  calendar: { view: comingSoon('calendar', 'Calendar', 7), title: 'Calendar' },
-  settings: { view: comingSoon('settings', 'Settings', 6), title: 'Settings' },
+  transactions: { view: transactions, title: 'Transactions' },
+  converter: { view: converter, title: 'Converter' },
+  calendar: { view: calendar, title: 'Calendar' },
+  settings: { view: settings, title: 'Settings' },
 };
 
 const DEFAULT_ROUTE = 'dashboard';
